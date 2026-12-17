@@ -17,13 +17,13 @@ Memoized **Pure** primitive wrappers — evaluate the underlying value once and 
 |------|-------|-----------------|
 | `CachedBool` | `IBool` | `BoolValue` |
 | `CachedChar` | `IChar` | `CharValue` |
-| `CachedString` | `IString` | `StringValue` |
+| `CachedString` | `IString` | `TextValue` |
 | `CachedNumber<T>` | `INumber<T>` | `NumberValue` |
 | `CachedGuid` | `IGuid` | `GuidValue` |
-| `CachedDate` | `IDate` | `Day`, `Month`, `Year` |
-| `CachedTime` | `ITime` | `Hour`, `Minute`, `Second`, etc. |
-| `CachedDateTime` | `IDateTime` | `Date`, `Time` |
-| `CachedDayOfWeek` | `IDayOfWeek` | `DayOfWeekValue` |
+| `CachedDate` | `IDate` | `Year`, `Month`, `Day` |
+| `CachedTime` | `ITime` | `Hour`, `Minute`, `Second`, `Millisecond`, `Microsecond`, `Nanosecond` |
+| `CachedDateTime` | `IDateTime` | `Year`, `Month`, `Day`, `Hour`, `Minute`, `Second`, `Millisecond`, `Microsecond`, `Nanosecond` |
+| `CachedDayOfWeek` | `IDayOfWeek` | `DayNumberValue` |
 
 All types are `sealed record`s and implement the corresponding `Pure.Primitives.Abstractions` interface.
 
