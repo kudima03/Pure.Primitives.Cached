@@ -24,6 +24,11 @@ public sealed record CachedDayOfWeek : IDayOfWeek
 
     public INumber<ushort> DayNumberValue => _lazyValue.Value;
 
+    public bool Equals(CachedDayOfWeek? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

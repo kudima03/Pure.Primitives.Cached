@@ -31,6 +31,11 @@ public sealed record CachedString : IString
         return _lazyValue.Value.Select(x => new Char(x)).GetEnumerator();
     }
 
+    public bool Equals(CachedString? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

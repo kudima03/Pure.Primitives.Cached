@@ -22,6 +22,11 @@ public sealed record CachedChar : IChar
 
     public char CharValue => _lazyValue.Value;
 
+    public bool Equals(CachedChar? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

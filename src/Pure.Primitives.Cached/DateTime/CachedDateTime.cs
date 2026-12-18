@@ -83,6 +83,11 @@ public sealed record CachedDateTime : IDateTime
 
     public INumber<ushort> Nanosecond => _lazyValue.Value.Nanosecond;
 
+    public bool Equals(CachedDateTime? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

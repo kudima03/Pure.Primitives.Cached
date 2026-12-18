@@ -25,7 +25,7 @@ Memoized **Pure** primitive wrappers — evaluate the underlying value once and 
 | `CachedDateTime` | `IDateTime` | `Year`, `Month`, `Day`, `Hour`, `Minute`, `Second`, `Millisecond`, `Microsecond`, `Nanosecond` |
 | `CachedDayOfWeek` | `IDayOfWeek` | `DayNumberValue` |
 
-All types are `sealed record`s and implement the corresponding `Pure.Primitives.Abstractions` interface.
+All types are `sealed record`s and implement the corresponding `Pure.Primitives.Abstractions` interface. They implement `Equals`, `GetHashCode` and `ToString` as `throw new NotSupportedException()` — equality and formatting flow through the underlying value, not the wrapper.
 
 Constructors never read the wrapped value. An error in it, such as an invalid `Date`, therefore surfaces on first access, not at construction.
 
@@ -39,4 +39,5 @@ Constructors never read the wrapped value. An error in it, such as an invalid `D
 
 ## Dependencies
 
+- [`Pure.Primitives`](https://github.com/kudima03/Pure.Primitives) — concrete primitives that hold the cached date and time components
 - [`Pure.Primitives.Abstractions`](https://github.com/kudima03/Pure.Primitives.Abstractions) — Pure primitive interfaces

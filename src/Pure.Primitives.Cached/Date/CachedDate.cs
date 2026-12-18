@@ -39,6 +39,11 @@ public sealed record CachedDate : IDate
 
     public INumber<ushort> Year => _lazyValue.Value.Year;
 
+    public bool Equals(CachedDate? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();
