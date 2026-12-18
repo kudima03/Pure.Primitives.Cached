@@ -27,6 +27,10 @@ Memoized **Pure** primitive wrappers — evaluate the underlying value once and 
 
 All types are `sealed record`s and implement the corresponding `Pure.Primitives.Abstractions` interface.
 
+Constructors never read the wrapped value. An error in it, such as an invalid `Date`, therefore surfaces on first access, not at construction.
+
+`CachedDate`, `CachedTime` and `CachedDateTime` read all their components together on the first access of any of them, and keep them. The source is still read one component at a time, so a source that reads the clock separately for each component, such as `CurrentDateTime`, can change between two of these reads. Wrap the matching `*Snapshot` type, such as `CurrentDateTimeSnapshot`, when all components must describe exactly the same moment.
+
 ## Design Principles
 
 - **Evaluate once** — the wrapped value is computed on first access; subsequent accesses return the cached value directly.
