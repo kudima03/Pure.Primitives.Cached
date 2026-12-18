@@ -22,6 +22,24 @@ public sealed record CachedNumberTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new CachedNumber<int>(new MinInt()).Equals(
+                new CachedNumber<int>(new MinInt())
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new CachedNumber<int>(new MinInt()).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

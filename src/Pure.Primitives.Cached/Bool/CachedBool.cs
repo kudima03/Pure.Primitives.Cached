@@ -22,6 +22,11 @@ public sealed record CachedBool : IBool
 
     public bool BoolValue => _lazyValue.Value;
 
+    public bool Equals(CachedBool? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

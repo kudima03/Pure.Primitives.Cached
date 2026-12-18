@@ -22,6 +22,11 @@ public sealed record CachedGuid : IGuid
 
     public System.Guid GuidValue => _lazyValue.Value;
 
+    public bool Equals(CachedGuid? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

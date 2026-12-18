@@ -1,50 +1,74 @@
 using Pure.Primitives.Abstractions.Number;
 using Pure.Primitives.Abstractions.Time;
-using Pure.Primitives.Cached.Number;
+using Pure.Primitives.Number;
 
 namespace Pure.Primitives.Cached.Time;
 
 public sealed record CachedTime : ITime
 {
+    private readonly Lazy<(
+        INumber<ushort> Hour,
+        INumber<ushort> Minute,
+        INumber<ushort> Second,
+        INumber<ushort> Millisecond,
+        INumber<ushort> Microsecond,
+        INumber<ushort> Nanosecond
+    )> _lazyValue;
+
     public CachedTime(ITime value)
         : this(
-            new CachedNumber<ushort>(value.Hour),
-            new CachedNumber<ushort>(value.Minute),
-            new CachedNumber<ushort>(value.Second),
-            new CachedNumber<ushort>(value.Millisecond),
-            new CachedNumber<ushort>(value.Microsecond),
-            new CachedNumber<ushort>(value.Nanosecond)
+            new Lazy<(
+                INumber<ushort> Hour,
+                INumber<ushort> Minute,
+                INumber<ushort> Second,
+                INumber<ushort> Millisecond,
+                INumber<ushort> Microsecond,
+                INumber<ushort> Nanosecond
+            )>(
+                () =>
+                    (
+                        new UShort(value.Hour.NumberValue),
+                        new UShort(value.Minute.NumberValue),
+                        new UShort(value.Second.NumberValue),
+                        new UShort(value.Millisecond.NumberValue),
+                        new UShort(value.Microsecond.NumberValue),
+                        new UShort(value.Nanosecond.NumberValue)
+                    ),
+                LazyThreadSafetyMode.ExecutionAndPublication
+            )
         )
     { }
 
     private CachedTime(
-        INumber<ushort> hour,
-        INumber<ushort> minute,
-        INumber<ushort> second,
-        INumber<ushort> millisecond,
-        INumber<ushort> microsecond,
-        INumber<ushort> nanosecond
+        Lazy<(
+            INumber<ushort> Hour,
+            INumber<ushort> Minute,
+            INumber<ushort> Second,
+            INumber<ushort> Millisecond,
+            INumber<ushort> Microsecond,
+            INumber<ushort> Nanosecond
+        )> lazyValue
     )
     {
-        Hour = hour;
-        Minute = minute;
-        Second = second;
-        Millisecond = millisecond;
-        Microsecond = microsecond;
-        Nanosecond = nanosecond;
+        _lazyValue = lazyValue;
     }
 
-    public INumber<ushort> Hour { get; }
+    public INumber<ushort> Hour => _lazyValue.Value.Hour;
 
-    public INumber<ushort> Minute { get; }
+    public INumber<ushort> Minute => _lazyValue.Value.Minute;
 
-    public INumber<ushort> Second { get; }
+    public INumber<ushort> Second => _lazyValue.Value.Second;
 
-    public INumber<ushort> Millisecond { get; }
+    public INumber<ushort> Millisecond => _lazyValue.Value.Millisecond;
 
-    public INumber<ushort> Microsecond { get; }
+    public INumber<ushort> Microsecond => _lazyValue.Value.Microsecond;
 
-    public INumber<ushort> Nanosecond { get; }
+    public INumber<ushort> Nanosecond => _lazyValue.Value.Nanosecond;
+
+    public bool Equals(CachedTime? other)
+    {
+        throw new NotSupportedException();
+    }
 
     public override int GetHashCode()
     {

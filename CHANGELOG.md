@@ -6,6 +6,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **Breaking:** `CachedDate`, `CachedTime` and `CachedDateTime` no longer read the wrapped value in their constructors. They read all components together on the first access of any of them. As a result:
+  - An invalid `Date` or `Time` now throws on first access instead of at construction.
+  - Wrapping `CurrentDate`, `CurrentTime` or `CurrentDateTime` now captures the moment of the first access, not of the construction.
+- **Breaking:** `Equals` now throws `NotSupportedException` on every type, as `GetHashCode` and `ToString` already did. Previously, two instances holding equal values could silently compare as different. This also affects:
+  - `==` and `!=` between two different instances of the same concrete type: compare the underlying values instead, e.g. `a.NumberValue == b.NumberValue`.
+  - `x == null` on a non-null variable of a concrete type: use `x is null` instead.
+  - APIs that call `Equals` internally, such as `List<T>.Contains`.
+  - Your own records that hold these types and use the generated `Equals`: give them their own `Equals`.
+- **Breaking:** Updated the `Pure.Primitives` dependency from 3.8.0 to 4.0.0.
+
 ## [1.3.0] — 2026-11-11
 
 ### Added

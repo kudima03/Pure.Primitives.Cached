@@ -15,6 +15,11 @@ public sealed record CachedNumber<T> : Abstractions.Number.INumber<T>
 
     public T NumberValue => _lazyValue.Value;
 
+    public bool Equals(CachedNumber<T>? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();
