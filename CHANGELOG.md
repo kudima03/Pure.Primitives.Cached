@@ -18,7 +18,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - `x == null` on a non-null variable of a concrete type: use `x is null` instead.
   - APIs that call `Equals` internally, such as `List<T>.Contains`.
   - Your own records that hold these types and use the generated `Equals`: give them their own `Equals`.
-- **Breaking:** Updated the `Pure.Primitives` dependency from 3.8.0 to 4.0.0.
+- **Breaking:** Updated the `Pure.Primitives` dependency from 3.8.0 to 4.1.0.
 
 ## [1.3.0] — 2026-11-11
 
